@@ -713,6 +713,7 @@ Notes:
 - Allow source-completion verification enough time for Node/TUI/web builds. Killing the import probe during web compilation can leave an unfinished-update marker and untracked `.web_dist-build-*` artifacts; successful subsequent imports do not clear that obligation. Preserve artifacts and report the unfinished update if the supported repair command is blocked.
 - If `git pull` fails on local modifications, `git stash --include-untracked` before pulling, then `git stash pop` after.
 - If `hermes --version` still reports stale behind counts after updating, remove profile update-check caches such as `$HERMES_HOME/.update_check` and rerun with a bounded timeout (`timeout 25s hermes --version`).
+- Treat gateway safety rejection of delayed `systemd-run ... systemctl restart` as a real restart blocker; do not disguise or retry the operation through another launcher. Report that restart was not scheduled and requires an external shell. Separate successfully updated source/import checks from live-service health, and check `SubState` plus recent journal entries because `ActiveState=active` can briefly appear during a crash loop.
 
 Check update status anytime:
 ```bash
