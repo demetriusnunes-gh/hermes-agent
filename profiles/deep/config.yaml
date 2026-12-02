@@ -338,6 +338,7 @@ approvals:
   cron_mode: deny
   mcp_reload_confirm: true
 command_allowlist:
+  - copy/move file into system config path
   - delete in root path
   - execute_code
   - script execution via -e/-c flag

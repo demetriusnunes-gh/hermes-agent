@@ -70,6 +70,13 @@ The production ranking now uses pure doubles Elo only:
 - Report in concise Portuguese bullets: player, best ordinal position, first date within the period. State the scenario once, explain cutoff-date carryovers when present, and say the site was not changed. Do not confuse highest position with highest Elo.
 - Follow [historical ranking replay](references/historical-ranking-replay.md) for the replay procedure and verification checks.
 
+## Temporarily Taking the Site Offline
+
+- Back up `/etc/caddy/Caddyfile`, then replace only the RankingPCC hostname block with `tls internal`, no-store cache headers, and a catch-all `respond "RankingPCC temporariamente indisponível." 503`. Preserve source, deployed assets, database, and the loopback API service.
+- Do not assume a top-level `route` added before existing `handle` blocks intercepts traffic: Caddy directive ordering can still serve the original handlers. Replace the hostname block while retaining its original configuration in the backup.
+- Validate Caddy configuration before reloading. Verify HTTP 503 and the maintenance message on the public hostname and on origin root, results, API, and asset paths; use curl `--noproxy '*' --resolve hostname:443:127.0.0.1` for origin checks. Confirm the local API still reports its data and unrelated site blocks are unchanged.
+- Restore only the original RankingPCC block from the backup, not the entire shared Caddyfile, to avoid reverting unrelated changes made during downtime.
+
 ## Standard Workflow
 
 1. Inspect git status before changes.
