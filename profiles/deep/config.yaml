@@ -345,7 +345,9 @@ command_allowlist:
   - shell command via -c/-lc flag
   - stop/restart system service
 plugins:
-  enabled: []
+  enabled:
+    - hermes-mobile-app-connector
+  disabled: []
 hooks_auto_accept: false
 security:
   allow_private_urls: false
@@ -422,3 +424,5 @@ platform_toolsets:
     - hermes-homeassistant
 WHATSAPP_HOME_CHANNEL: 203873557991626@lid
 TELEGRAM_HOME_CHANNEL: '8742978410'
+_default_plugins_installed:
+  - hermes-mobile-app-connector

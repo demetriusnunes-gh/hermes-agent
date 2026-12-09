@@ -482,7 +482,9 @@ paste_collapse_threshold_fallback: 5
 paste_collapse_char_threshold: 2000
 _config_version: 57
 plugins:
-  enabled: []
+  enabled:
+    - hermes-mobile-app-connector
+  disabled: []
 streaming:
   enabled: false
 smart_model_routing:
@@ -537,6 +539,8 @@ TELEGRAM_HOME_CHANNEL: '8742978410'
 known_plugin_toolsets:
   cli:
     - spotify
+_default_plugins_installed:
+  - hermes-mobile-app-connector
 
 # ── Fallback Model ────────────────────────────────────────────────────
 # Automatic provider failover when primary is unavailable.
