@@ -310,6 +310,7 @@ voice:
   beep_enabled: true
   silence_threshold: 200
   silence_duration: 3.0
+  voice_chat_mode: chained
 human_delay:
   mode: 'off'
   min_ms: 800
@@ -480,10 +481,13 @@ secrets:
 paste_collapse_threshold: 5
 paste_collapse_threshold_fallback: 5
 paste_collapse_char_threshold: 2000
-_config_version: 57
+_config_version: 59
 plugins:
   enabled:
+    - google
     - hermes-mobile-app-connector
+    - qqbot
+    - weixin
   disabled: []
 streaming:
   enabled: false
@@ -540,7 +544,10 @@ known_plugin_toolsets:
   cli:
     - spotify
 _default_plugins_installed:
+  - google
   - hermes-mobile-app-connector
+  - qqbot
+  - weixin
 
 # ── Fallback Model ────────────────────────────────────────────────────
 # Automatic provider failover when primary is unavailable.

@@ -269,6 +269,7 @@ voice:
   beep_enabled: true
   silence_threshold: 200
   silence_duration: 3.0
+  voice_chat_mode: chained
 human_delay:
   mode: 'off'
   min_ms: 800
@@ -346,7 +347,10 @@ command_allowlist:
   - stop/restart system service
 plugins:
   enabled:
+    - google
     - hermes-mobile-app-connector
+    - qqbot
+    - weixin
   disabled: []
 hooks_auto_accept: false
 security:
@@ -388,7 +392,7 @@ onboarding:
 updates:
   pre_update_backup: false
   backup_keep: 5
-_config_version: 57
+_config_version: 59
 smart_model_routing:
   enabled: false
   max_simple_chars: 160
@@ -425,4 +429,7 @@ platform_toolsets:
 WHATSAPP_HOME_CHANNEL: 203873557991626@lid
 TELEGRAM_HOME_CHANNEL: '8742978410'
 _default_plugins_installed:
+  - google
   - hermes-mobile-app-connector
+  - qqbot
+  - weixin
