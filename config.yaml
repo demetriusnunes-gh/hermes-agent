@@ -461,10 +461,10 @@ updates:
   pre_update_backup: false
   backup_keep: 5
 lsp:
-  enabled: true
+  enabled: false
   wait_mode: document
   wait_timeout: 5.0
-  install_strategy: auto
+  install_strategy: manual
 x_search:
   model: grok-4.20-reasoning
   timeout_seconds: 180
@@ -481,7 +481,7 @@ secrets:
 paste_collapse_threshold: 5
 paste_collapse_threshold_fallback: 5
 paste_collapse_char_threshold: 2000
-_config_version: 59
+_config_version: 60
 plugins:
   enabled:
     - google
